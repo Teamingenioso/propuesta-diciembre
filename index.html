@@ -868,6 +868,7 @@ html.vm-open,html.vm-open body{overflow:hidden}
 @media(max-width:520px){.tb-s .ct{display:none}.tb-s b{font-size:14px}}
 @media(max-width:380px){.tb-h{font-size:0;gap:0;padding:0 9px}.tb-p,.tb-n{width:42px;height:42px}.tbar{gap:8px}.tb-s{padding-right:8px}}
 
+.pk .yy{color:var(--y);font-weight:600}
 .pk li.np{color:#bdbdbd}.pk li.np .ck{opacity:.6}
 .ptab small.np{color:#cfcfcf;font-size:13.5px;white-space:normal}
 .ptab td small{display:block}
@@ -1094,7 +1095,7 @@ section[id]{scroll-margin-top:84px}
    <div class="sec-head">
     <span class="tape-lbl">07 · Solo en diciembre</span>
     <h2 class="disp">Elige tu paquete</h2>
-    <p>En diciembre solo vendemos videos UGC: tres paquetes con guion, grabación, edición y metodología. Entre más grande, más modelos te incluimos.</p>
+    <p>En diciembre vendemos videos UGC, y de cada grabación salen además 1 o 2 monchosos (foodies) de regalo. Tres paquetes con guion, grabación, edición y metodología. Entre más grande, más modelos te incluimos.</p>
    </div>
    <div class="save" id="save"></div>
    <div class="pgrid" id="pgrid"></div>
@@ -1476,15 +1477,16 @@ const best = PAQ.reduce((x,p)=>AHO(p)>AHO(x)?p:x,PAQ[0]);
 const ISO=`<svg viewBox="44.21 718.93 27.93 66.22" xmlns="http://www.w3.org/2000/svg"><path fill='#f5d400' d='M 70.132812 729.625 C 70.132812 734.429688 66.238281 738.320312 61.433594 738.320312 C 56.632812 738.320312 52.738281 734.429688 52.738281 729.625 C 52.738281 724.824219 56.632812 720.929688 61.433594 720.929688 C 66.238281 720.929688 70.132812 724.824219 70.132812 729.625 '/><path fill='#ffffff' d='M 68.597656 742.386719 L 63.945312 775.476562 C 63.320312 779.929688 59.503906 783.148438 55.132812 783.148438 C 54.722656 783.148438 54.300781 783.121094 53.882812 783.0625 C 49.4375 782.4375 46.222656 778.636719 46.207031 774.277344 C 46.207031 773.855469 46.234375 773.425781 46.296875 772.996094 L 47.328125 765.664062 C 48.777344 765.914062 49.734375 767.097656 49.804688 767.167969 C 49.804688 767.171875 49.808594 767.171875 49.808594 767.171875 C 50.769531 768.210938 52.097656 768.917969 53.617188 769.074219 C 56.949219 769.421875 59.933594 767.003906 60.277344 763.671875 C 60.625 760.34375 58.207031 757.363281 54.878906 757.015625 C 53.757812 756.898438 52.679688 757.09375 51.726562 757.53125 C 51.390625 757.71875 50.042969 758.335938 48.378906 758.175781 L 49.519531 750.0625 C 49.71875 748.65625 50.234375 747.371094 50.988281 746.273438 C 52.613281 743.894531 55.34375 742.386719 58.332031 742.386719 Z M 68.597656 742.386719 '/></svg>`;
 $('#save').innerHTML = `<div class="sv-l"><span class="sv-k"><span class="tape-lbl">Solo en diciembre · termina el 31</span></span>
 <div class="sv-n">${PCT(best)}%</div>
-<p class="sv-t">de descuento, <b>solo en diciembre</b>. Ahorras hasta ${mx(AHO(best))} con el paquete de ${best.n} videos. El 1 de enero regresan los precios normales.</p>
+<p class="sv-t">de descuento, <b>solo en diciembre</b>. Ahorras hasta ${mx(AHO(best))} con el paquete de ${best.n} videos, y te llevas hasta ${best.n*2} monchosos de regalo. El 1 de enero regresan los precios normales.</p>
 <div class="promos"><span class="chip y">Anuncios a ${mx(ADS.paquete)} + IVA en vez de ${mx(ADS.normal)}</span><span class="chip">Servicio completo en enero a ${mx(SRV.ene)} + IVA en vez de ${mx(SRV.normal)}</span></div></div>
 <div class="ray" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><span class="rl g">${ISO}</span><span class="rl s">${ISO}</span></div>`;
-$('#pgrid').innerHTML = `<div class="pk-intro"><span class="chip y">Diciembre</span><h3 class="disp">Tres paquetes</h3><p>Todos incluyen guion, grabación, edición y metodología.</p><p class="m">Los modelos cambian según el paquete. Compara abajo.</p></div>` + PAQ.map(p=>{const reg=p.normal;const cls=p.top?' top':(p.n===4?' mid':'');return `<div class="pk${cls}">
+$('#pgrid').innerHTML = `<div class="pk-intro"><span class="chip y">Diciembre</span><h3 class="disp">Tres paquetes</h3><p>Todos incluyen guion, grabación, edición, metodología y monchosos de regalo.</p><p class="m">Los modelos cambian según el paquete. Compara abajo.</p></div>` + PAQ.map(p=>{const reg=p.normal;const cls=p.top?' top':(p.n===4?' mid':'');return `<div class="pk${cls}">
  <div class="hd"><b class="disp">${p.n} videos</b>${p.top?'<span class="chip y badge">Más conveniente</span>':''}</div>
  <div><div class="price">${mx(p.precio)}<small>MXN + IVA</small></div>
  <div class="was"><s>${mx(reg)}</s> precio normal del paquete</div></div>
  <ul>
-  <li><span class="ck">${ic('check')}</span>${p.n} videos UGC o foodie</li>
+  <li><span class="ck">${ic('check')}</span>${p.n} videos UGC</li>
+  <li><span class="ck">${ic('check')}</span><span><b class="yy">+${p.n} a ${p.n*2} monchosos</b> de regalo</span></li>
   <li><span class="ck">${ic('check')}</span>Guion, grabación y edición</li>
   <li><span class="ck">${ic('check')}</span>Metodología Ingenioso</li>
   <li class="${p.mod.ok?'':'np'}"><span class="ck">${p.mod.ok?ic('check'):'<svg class="i" viewBox="0 0 24 24"><path d="M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'}</span>${p.mod.c}</li>
@@ -1502,6 +1504,8 @@ ${trow('Precio de diciembre',PAQ.map(p=>`<b>${mx(p.precio)}</b><small>+ IVA</sma
 ${trow('Ahorras',PAQ.map(p=>mx(AHO(p))),'big')}
 ${trow('Descuento',PAQ.map(p=>PCT(p)+'%'))}
 ${grp('Lo que incluye cada video')}
+${trow('Videos UGC',PAQ.map(p=>`<b>${p.n}</b>`))}
+${trow('Monchosos (foodie) de regalo',PAQ.map(p=>`<b class="yy">${p.n} a ${p.n*2}</b><small>1 o 2 por grabación</small>`))}
 ${['Guion','Grabación','Metodología','Edición'].map(t=>trow(t,PAQ.map(()=>yes))).join('')}
 ${trow('Modelos',PAQ.map(p=>p.mod.ok?`${yes}<small>${p.mod.t}</small>`:`<small class="np">${p.mod.t}</small>`))}
 ${grp('Extras con tu paquete')}
