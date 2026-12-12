@@ -927,6 +927,16 @@ html.vm-open,html.vm-open body{overflow:hidden}
 .spark .pdot{position:absolute;width:10px;height:10px;margin:0 0 -5px -5px;border-radius:50%;background:#f5d400;box-shadow:0 0 0 4px rgba(245,212,0,.2),0 0 16px rgba(245,212,0,.8)}
 .spark .dot{margin-left:-6px}
 .spark .cut{border-left-color:rgba(255,255,255,.4)}
+
+.ene{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(16px,2.4vw,36px);align-items:center;margin:16px 0;padding:clamp(22px,2.6vw,34px);border-radius:28px;background:linear-gradient(155deg,#1d1d1d,#070707);border:1px solid rgba(255,255,255,.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.ene-l{display:grid;gap:10px;justify-items:start}.ene-l h3{margin:0;font-size:clamp(30px,3vw,44px)}.ene-l p{margin:0;color:#d4d4d4;font-size:15px;max-width:380px}
+.ene-m{display:grid;gap:0;border-radius:18px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.1);padding:6px 18px}
+.ene-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.09);font-size:15px;color:#cfcfcf}
+.ene-row:first-child{border-top:0}.ene-row s{color:#8a8a8a;font-size:18px}.ene-row.d b{color:var(--y);font-size:18px;white-space:nowrap}
+.ene-row.t span{color:#fff;font-weight:600}.ene-row.t b{font-size:clamp(26px,2.6vw,36px);color:#fff;letter-spacing:-.02em}.ene-row.t small{font-size:13px;color:#a8a8a8;font-weight:500}
+.ene-r{display:grid;gap:4px;justify-items:start;padding:18px 20px;border-radius:18px;background:var(--y);color:#0a0a0a}
+.ene-r small{font-size:13px;font-weight:600}.ene-r b{font-size:clamp(38px,4vw,58px);line-height:1;letter-spacing:-.03em}.ene-r span{font-size:13.5px;font-weight:500}
+@media(max-width:900px){.ene{grid-template-columns:minmax(0,1fr)}}
 section[id]{scroll-margin-top:84px}
 </style>
 
@@ -1099,6 +1109,7 @@ section[id]{scroll-margin-top:84px}
    </div>
    <div class="save" id="save"></div>
    <div class="pgrid" id="pgrid"></div>
+   <div class="ene" id="ene"></div>
    <div class="ptab-w" id="ptabw" tabindex="0" role="region" aria-label="Tabla de precios y beneficios"></div>
    <div class="xtra" id="xtra"></div>
    <p class="fine">Todos los precios son en pesos mexicanos, más IVA. Precio especial pagando antes del 31 de diciembre de 2026.</p>
@@ -1480,6 +1491,9 @@ $('#save').innerHTML = `<div class="sv-l"><span class="sv-k"><span class="tape-l
 <p class="sv-t">de descuento, <b>solo en diciembre</b>. Ahorras hasta ${mx(AHO(best))} con el paquete de ${best.n} videos, y te llevas hasta ${best.n*2} monchosos de regalo. El 1 de enero regresan los precios normales.</p>
 <div class="promos"><span class="chip y">Anuncios a ${mx(ADS.paquete)} + IVA en vez de ${mx(ADS.normal)}</span><span class="chip">Servicio completo en enero a ${mx(SRV.ene)} + IVA en vez de ${mx(SRV.normal)}</span></div></div>
 <div class="ray" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><span class="rl g">${ISO}</span><span class="rl s">${ISO}</span></div>`;
+$('#ene').innerHTML = `<div class="ene-l"><span class="chip y">Enero 2027</span><h3 class="disp">Servicio completo</h3><p>Estrategia completa, contenido y anuncios. Si compras cualquier paquete en diciembre, te respetamos este precio en enero.</p></div>
+<div class="ene-m"><div class="ene-row"><span>Contrato base</span><s>${mx(SRV.normal)}</s></div><div class="ene-row d"><span>Descuento por tu paquete de diciembre</span><b>−${mx(SRV.normal-SRV.ene)}</b></div><div class="ene-row t"><span>Pagas en enero</span><b>${mx(SRV.ene)}<small> + IVA</small></b></div></div>
+<div class="ene-r"><small>Te ahorras</small><b>${mx(SRV.normal-SRV.ene)}</b><span>${Math.round((1-SRV.ene/SRV.normal)*100)}% menos que el contrato base</span></div>`;
 $('#pgrid').innerHTML = `<div class="pk-intro"><span class="chip y">Diciembre</span><h3 class="disp">Tres paquetes</h3><p>Todos incluyen guion, grabación, edición, metodología y monchosos de regalo.</p><p class="m">Los modelos cambian según el paquete. Compara abajo.</p></div>` + PAQ.map(p=>{const reg=p.normal;const cls=p.top?' top':(p.n===4?' mid':'');return `<div class="pk${cls}">
  <div class="hd"><b class="disp">${p.n} videos</b>${p.top?'<span class="chip y badge">Más conveniente</span>':''}</div>
  <div><div class="price">${mx(p.precio)}<small>MXN + IVA</small></div>
