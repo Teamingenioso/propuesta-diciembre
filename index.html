@@ -1686,7 +1686,7 @@ function openVid(id,trig){
  const qs=COMS[v.id]||((m.comentarios&&vidsOf(m.id)[0]===v)?m.comentarios:null);
  const chips=m.chips?`<div class="vm-chips">${m.chips.map((c,i)=>`<span class="chip${i?'':' y'}">${esc(c)}</span>`).join('')}</div>`:'';
  vmc.innerHTML=`<button class="vm-x" type="button" data-vclose aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-<div class="vm-l"><img class="bgb" src="${cover(v)}" alt=""><div class="pv n-${v.n}" data-play="${v.id}"><img src="${cover(v)}" alt=""><button type="button" class="pvb" aria-label="Reproducir video"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></button></div><span class="scrim"></span><span class="net">${fi('n-'+v.n)}</span><span class="pl">${playIc}${fmt(v.v)}</span>${qs?`<div class="bubs" aria-label="Comentarios reales del video">${qs.map((t,i)=>`<div class="bub2 ${i%2?'r':'l'}" style="--d:${.25+i*.18}s;--rt:${[-4,3,-2,4][i%4]}deg"><span class="av av${i%4}"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4 21c1.5-4.2 4.5-6 8-6s6.5 1.8 8 6"/></svg></span><p>${esc(t)}</p></div>`).join('')}</div>`:''}</div>
+<div class="vm-l"><img class="bgb" src="${cover(v)}" alt=""><div class="pv n-${v.n}" data-play="${v.id}"><img src="${cover(v)}" alt="">${v.n==='tt'?'<button type="button" class="pvb" aria-label="Reproducir video"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></button>':''}</div><span class="scrim"></span><span class="net">${fi('n-'+v.n)}</span><span class="pl">${playIc}${fmt(v.v)}</span>${qs?`<div class="bubs" aria-label="Comentarios reales del video">${qs.map((t,i)=>`<div class="bub2 ${i%2?'r':'l'}" style="--d:${.25+i*.18}s;--rt:${[-4,3,-2,4][i%4]}deg"><span class="av av${i%4}"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4 21c1.5-4.2 4.5-6 8-6s6.5 1.8 8 6"/></svg></span><p>${esc(t)}</p></div>`).join('')}</div>`:''}</div>
 <div class="vm-r">
  <div class="vm-k"><span class="chip y">${esc(NETN[v.n])}</span>${v.t?`<span class="chip">${esc(fdate(v.t))}</span>`:''}${v.who?`<span class="chip">${esc(v.who)}</span>`:''}</div>
  <h3 id="vmT" class="disp">${esc(m.nombre)}</h3>
@@ -1706,7 +1706,7 @@ function playerSrc(v){
  if(v.n==='tt') return `https://www.tiktok.com/player/v1/${v.id}?autoplay=1&loop=1&controls=0&progress_bar=0&play_button=0&volume_control=0&fullscreen_button=0&timestamp=0&music_info=0&description=0&rel=0&native_context_menu=0&closed_caption=0`;
  if(v.n==='ig') return `https://www.instagram.com/reel/${v.id}/embed/`;
  return `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent('https://www.facebook.com/reel/'+v.id)}&show_text=false&autoplay=true&width=360&height=640`}
-function startPlay(box){if(!box||box.querySelector('iframe')) return;const v=vById(box.dataset.play);if(!v) return;
+function startPlay(box){if(!box||box.querySelector('iframe')) return;const v=vById(box.dataset.play);if(!v||v.n!=='tt') return;
  const f=document.createElement('iframe');f.src=playerSrc(v);f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.setAttribute('allowfullscreen','');f.setAttribute('scrolling','no');f.title='Video de '+bById(v.b).nombre;f.loading='eager';
  f.addEventListener('load',()=>box.classList.add('on'));box.appendChild(f);setTimeout(()=>box.classList.add('on'),2500)}
 function closeVid(){if(vm.hidden) return;vm.hidden=true;document.documentElement.classList.remove('vm-open');vmc.innerHTML='';
