@@ -747,7 +747,8 @@ html.vm-open,html.vm-open body{overflow:hidden}
 .save .sn span.g,.save .sn span.s{grid-area:1/1;font-size:clamp(110px,22vw,340px)}
 .save .sn small{align-self:flex-end;margin-bottom:.8em;font-size:clamp(16px,1.6vw,22px);color:#d9d9d9;max-width:180px;line-height:1.2}
 
-.fan>.tag.fl{position:absolute;z-index:9;transform:translateX(-50%) rotate(3deg)}
+.fan>.tag.fl{position:absolute;z-index:9;transform:translateX(-50%) rotate(3deg);padding:7px 13px;border-radius:14px 14px 14px 4px;background:#fff;color:#0a0a0a;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 10px 24px rgba(0,0,0,.35);text-shadow:none;line-height:1.1}
+.fan>.tag.fl::after{content:"";position:absolute;left:12px;bottom:-5px;width:10px;height:10px;background:inherit;transform:rotate(45deg);border-radius:0 0 3px 0}
 
 [data-vid]{cursor:pointer}
 /* tarjeta de video: portada nítida, sin estirar */
@@ -957,6 +958,60 @@ html.vm-open,html.vm-open body{overflow:hidden}
 .vm-l .pv::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
 
 .mq .lg,.mq .lg:hover{border:0!important;background:none!important;box-shadow:none!important;border-radius:0}
+
+/* ---- cielos, ventana, corcho y pasto ---- */
+:root{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.sky{position:relative;isolation:isolate}
+.sky::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--skyimg,none) center top/cover no-repeat,linear-gradient(180deg,#1c5fae 0%,#2f75c0 30%,#5d9bd4 62%,#9cc7ea 88%,#bfdcf2 100%)}
+.sky::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--grain),linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px) 0 0/80px 80px,linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px) 0 0/80px 80px;opacity:.5;mix-blend-mode:soft-light}
+.sky-hero{--skyimg:url(sky/hero.jpg);padding-bottom:clamp(120px,14vw,200px)!important;margin-bottom:calc(-1*clamp(60px,8vw,120px))}
+.sky-hero::before{-webkit-mask:linear-gradient(180deg,#000 0%,#000 62%,transparent 100%);mask:linear-gradient(180deg,#000 0%,#000 62%,transparent 100%)}
+.sky-hero::after{-webkit-mask:linear-gradient(180deg,#000 55%,transparent 95%);mask:linear-gradient(180deg,#000 55%,transparent 95%)}
+.sky-hero .hero{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border-color:rgba(255,255,255,.28);box-shadow:0 30px 80px rgba(8,30,70,.25)}
+.sky-hero .hero h1,.sky-hero .hero p.lead{text-shadow:0 2px 24px rgba(10,40,90,.35)}
+.sky-hero .hero p.lead{color:#fff}
+.sky-hero .hero .tape-lbl{background:rgba(10,30,70,.35);border-color:rgba(255,255,255,.3);color:#fff}
+.sky-hero .dl-side p{color:#eef5ff}
+.top{background:rgba(10,10,10,.55)}
+.sky-top{--skyimg:url(sky/clouds.jpg)}
+.sky-top::before{background-position:center bottom,0 0;background-size:100% auto,100% 100%;-webkit-mask:linear-gradient(180deg,transparent 0%,#000 10%,#000 26%,transparent 46%);mask:linear-gradient(180deg,transparent 0%,#000 10%,#000 26%,transparent 46%)}
+.sky-top::after{-webkit-mask:linear-gradient(180deg,transparent 0%,#000 12%,#000 24%,transparent 44%);mask:linear-gradient(180deg,transparent 0%,#000 12%,#000 24%,transparent 44%)}
+.sky-top .sec-head{padding-block:clamp(40px,6vw,90px) clamp(30px,4vw,60px)}
+.sky-top .sec-head p{color:#f2f7ff}
+.sky-top .sec-head h2,.sky-top .sec-head p{text-shadow:0 2px 20px rgba(10,40,90,.35)}
+/* ventana tipo póster: el cielo vive en un marco y los videos se salen */
+.win{position:relative;padding:0 clamp(14px,2.4vw,34px) clamp(18px,2.6vw,34px);margin-top:clamp(20px,3vw,40px)}
+.win-sky{position:absolute;left:0;right:0;top:clamp(90px,12vw,170px);bottom:0;border-radius:var(--r);overflow:hidden;border:1px solid rgba(255,255,255,.22);background:url(sky/window.jpg) center/cover no-repeat,linear-gradient(180deg,#2b6fbd,#78b0e0 70%,#b9d9f1)}
+.win-sky::after{content:"";position:absolute;inset:0;background:var(--grain),linear-gradient(180deg,rgba(0,0,0,0) 60%,rgba(0,0,0,.18));opacity:.55;mix-blend-mode:soft-light}
+.win .tipos{position:relative;z-index:1}
+.win-tag{position:absolute;z-index:2;bottom:12px;font:600 11px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(10,30,70,.4);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:7px 11px;backdrop-filter:blur(6px)}
+.win-tag.l{left:clamp(14px,2.4vw,34px)}.win-tag.r{right:clamp(14px,2.4vw,34px)}
+.win{padding-bottom:clamp(54px,6vw,70px)}
+/* tablero de corcho */
+.cork{position:relative;border-radius:var(--r);padding:clamp(14px,2.2vw,30px);background:url(tex/corkb.jpg) center/700px auto repeat,#9a6a3c;border:10px solid #1c1c1c;box-shadow:inset 0 0 60px rgba(40,20,5,.55),0 24px 60px rgba(0,0,0,.45)}
+.cork::before{content:"";position:absolute;inset:0;border-radius:calc(var(--r) - 10px);pointer-events:none;background:var(--grain);opacity:.18;mix-blend-mode:overlay}
+.cork .board{background:none!important}
+/* pasto al final */
+.meadow{position:relative;isolation:isolate;border-top:0;padding-top:clamp(120px,14vw,220px);padding-bottom:clamp(170px,22vw,330px)}
+.meadow::before{content:"";position:absolute;inset:0;z-index:-2;background:url(sky/grass.jpg) center bottom/cover no-repeat,linear-gradient(180deg,#1c5fae 0%,#4f8fcf 45%,#9cc7ea 75%,#5b9a3c 88%,#2f6b22 100%);-webkit-mask:linear-gradient(180deg,transparent 0%,#000 22%);mask:linear-gradient(180deg,transparent 0%,#000 22%)}
+.meadow::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--grain);opacity:.35;mix-blend-mode:soft-light}
+.meadow .wrap{background:rgba(10,10,10,.55);border:1px solid rgba(255,255,255,.18);border-radius:var(--r);padding:clamp(18px,2.4vw,30px);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.meadow p{color:#e9e9e9!important}
+.close-l .ph{background:url(sky/window.jpg) center/cover no-repeat,linear-gradient(180deg,#2b6fbd,#9cc7ea)}
+.close-l .ph svg{display:none}
+@media (max-width:760px){.win-sky{top:120px}.win-tag{display:none}.win{padding-bottom:18px}.cork{border-width:6px;padding:10px}}
+
+.meadow .made{position:absolute;left:0;right:0;bottom:clamp(18px,3vw,36px);border:0;color:#fff;padding:0}
+.meadow .made a{background:rgba(10,10,10,.72);border-color:rgba(255,255,255,.35);backdrop-filter:blur(8px)}
+.meadow .made{text-shadow:0 1px 10px rgba(0,0,0,.6);font-weight:600}
+.win{padding-inline:clamp(16px,3.4vw,52px)}
+.win .tipos{gap:clamp(18px,2.4vw,34px)}
+
+.win .tp{background:none!important;border:0!important;overflow:visible;padding:0}
+.win .tp .tx{background:rgba(8,26,60,.38);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.24);border-radius:22px;padding:20px}
+.win .tp p{color:#f1f6ff}
+.win-sky{top:clamp(150px,15vw,230px)}
+.win .tp .stk{--w:clamp(150px,14.5vw,232px)}
 section[id]{scroll-margin-top:84px}
 </style>
 
@@ -984,7 +1039,7 @@ section[id]{scroll-margin-top:84px}
 
 <main>
 <div id="home">
- <section class="band" style="padding-top:12px">
+ <section class="band sky sky-hero" style="padding-top:12px">
   <div class="wrap">
    <div class="hero">
     <div class="hero-txt">
@@ -1050,14 +1105,14 @@ section[id]{scroll-margin-top:84px}
  <section class="band" id="tipos">
   <div class="wrap">
    <div class="row-head"><div class="head-l"><span class="tape-lbl">02 · Formatos</span><h2 class="disp h2">Qué videos hacemos</h2></div><p>Tres formatos. Tú eliges cuáles entran en tu paquete.</p></div>
-   <div class="tipos" id="tiposGrid"></div>
+   <div class="win"><div class="win-sky sky-img" aria-hidden="true"></div><span class="win-tag l">Hecho en Villahermosa</span><span class="win-tag r">UGC · Foodie · Servicio</span><div class="tipos" id="tiposGrid"></div></div>
   </div>
  </section>
 
  <section class="band">
   <div class="wrap">
    <div class="board-intro"><div class="head-l"><span class="tape-lbl">03 · Las pruebas</span><h2 class="disp h2">Lo que ya logramos</h2></div><p>Cada nota es un dato real: vistas sacadas de cada video y ventas y mensajes del seguimiento con cada cliente.</p></div>
-   <div class="board" id="bento" data-board="rows"></div>
+   <div class="cork"><div class="board" id="bento" data-board="rows"></div></div>
   </div>
  </section>
 
@@ -1120,7 +1175,7 @@ section[id]{scroll-margin-top:84px}
    <div class="vids" data-vids="abs,crazy,bambam"></div>
   </div>
  </section>
- <section class="band" id="paquetes">
+ <section class="band sky sky-top" id="paquetes">
   <div class="wrap">
    <div class="sec-head">
     <span class="tape-lbl">07 · Solo en diciembre</span>
@@ -1162,7 +1217,7 @@ section[id]{scroll-margin-top:84px}
 <div class="vm" id="vm" hidden><div class="vm-bg" data-vclose></div><div class="vm-card" id="vmc" role="dialog" aria-modal="true" aria-labelledby="vmT"></div></div>
 <div class="mbar" id="mbar" aria-hidden="true"><div class="t"><span>El precio de diciembre se va en</span><b data-cd-short>--</b></div><button class="pill sm y" type="button" data-go="paquetes" tabindex="-1">Paquetes <span class="ic"><svg class="i"><use href="#i-up"/></svg></span></button></div>
 
-<footer class="foot">
+<footer class="foot meadow">
  <div class="band" style="padding-block:40px">
   <div class="wrap">
    <div>
@@ -1637,7 +1692,7 @@ function drawBoard(b){if(b.offsetParent===null) return;const mode=b.dataset.boar
  else if(mode==='rows'){mk('front').innerHTML=str+pinsSvg}
  else {mk('front').innerHTML=str+pinsSvg}
 }
-function floatTags(){$$('.fan').forEach(f=>{const fr=f.getBoundingClientRect();$$(':scope>.fc .tag',f).forEach(t=>{t.classList.add('fl');t._c=t.closest('.fc');f.appendChild(t)});$$(':scope>.tag.fl',f).forEach(t=>{const c=t._c;if(!c) return;const r=c.getBoundingClientRect();t.style.left=(r.left+r.width/2-fr.left)+'px';t.style.top=(r.top-fr.top-22)+'px'})})}
+function floatTags(){$$('.fan').forEach(f=>{const fr=f.getBoundingClientRect();$$(':scope>.fc .tag',f).forEach(t=>{t.classList.add('fl');t._c=t.closest('.fc');f.appendChild(t)});$$(':scope>.tag.fl',f).forEach(t=>{const c=t._c;if(!c) return;const r=c.getBoundingClientRect();t.style.left=(r.left+r.width*.72-fr.left)+'px';t.style.top=(r.top-fr.top-52)+'px'})})}
 function drawStrings(){$$('[data-board]').forEach(drawBoard);floatTags()}
 let sraf=0;const reStrings=()=>{if(!sraf) sraf=requestAnimationFrame(()=>{sraf=0;drawStrings()})};
 window.addEventListener('resize',reStrings);
