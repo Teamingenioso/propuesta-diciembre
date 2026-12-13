@@ -1064,7 +1064,7 @@ section[id]{scroll-margin-top:84px}
  <section class="band" id="casos">
   <div class="wrap">
    <div class="row-head"><div class="head-l"><span class="tape-lbl">04 · Casos</span><h2 class="disp h2">Cuando entramos,<br>la cuenta despega</h2></div><p>Cada barra es un video, en orden. Gris: antes de nosotros. Amarillo: con nosotros. Entra a cada marca para ver sus videos.</p></div>
-   <div class="cgrid" id="cgrid" data-board="back"></div>
+   <div class="cgrid" id="cgrid"></div>
   </div>
  </section>
 
@@ -1492,7 +1492,7 @@ function caseCard(m){const vs=vidsOf(m.id);const best=vs[0];
  const ba = m.antes!=null?`<div class="ba"><div><span>Antes</span><b>${fmtL(m.antes)}</b></div><div class="us"><span>${esc(m.conLabel||'Con nosotros')}</span><b>${fmtL(m.con)}</b></div><span class="x">${esc(m.x)}</span></div>`
   : `<div class="ba"><div><span>Más visto</span><b>${fmt(best.v)}</b></div><div class="us"><span>${m.seg?'Seguidores hoy':'Videos'}</span><b>${m.seg?esc(m.seg.a):vs.length}</b></div><span class="x">${NETN[best.n]}</span></div>`;
  const sale = m.chips?`<div class="sale">${m.chips.map((c,i)=>`<span class="chip${i?'':' y'}">${esc(c)}</span>`).join('')}</div>`:'';
- return `<a class="cc ${m.w||''}" href="#caso-${m.id}"><span class="pin"></span><div class="hd"><div><h3 class="disp">${esc(m.nombre)}</h3><div class="giro">${esc(m.giro)}</div></div>${nets(m.id)}</div>${visual}<div style="display:grid;gap:10px;align-content:start">${sale}<p class="note">${esc(m.lead)}</p></div>${ba}</a>`}
+ return `<a class="cc ${m.w||''}" href="#caso-${m.id}"><div class="hd"><div><h3 class="disp">${esc(m.nombre)}</h3><div class="giro">${esc(m.giro)}</div></div>${nets(m.id)}</div>${visual}<div style="display:grid;gap:10px;align-content:start">${sale}<p class="note">${esc(m.lead)}</p></div>${ba}</a>`}
 $('#cgrid').innerHTML = MARCAS.map(caseCard).join('');
 
 $('#mgrid').innerHTML = METODOS.map(m=>`<a class="mcard${m.feat?' feat':''}${m.nuevo?' wide':''}" href="#metodo-${m.id}">
